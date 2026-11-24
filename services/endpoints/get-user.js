@@ -1,4 +1,5 @@
 const isTrustedProxy = require('../utils/trusted-proxy');
+const logger = require('../utils/json-logger');
 
 module.exports = (config, req) => {
   try {
@@ -11,7 +12,7 @@ module.exports = (config, req) => {
     }
     return {};
   } catch (e) {
-    console.warn('Error get-user: ', e);
+    logger.error('user_lookup_failed', { message: e.message || String(e) });
     return { success: false };
   }
 };

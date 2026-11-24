@@ -1,61 +1,96 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/Lissy93/dashy/master/src/utils/config/ConfigSchema.json
----
-# Page meta info, like heading, footer text and nav links
 pageInfo:
-  title: Dashy
-  description: Welcome to your new dashboard!
+  title: Homelab
+  description: Services, cluster health, and home server status
   navLinks:
-  - title: GitHub
-    path: https://github.com/Lissy93/dashy
-  - title: Documentation
-    path: https://dashy.to/docs
+    - title: Kubernetes
+      path: https://kubernetes.home.arpa
+    - title: Pi-hole
+      path: http://pi.hole
 
-# Optional app settings and configuration
 appConfig:
   theme: colorful
+  statusCheck: true
+  statusCheckInterval: 300
 
-# Main content - An array of sections, each containing an array of items
 sections:
-  - name: Getting Started
-    icon: fas fa-rocket
+  - name: Homelab Apps
+    icon: fas fa-layer-group
     items:
-      - title: GitHub
-        description: Source Code, Issues and Pull Requests
-        url: https://github.com/lissy93/dashy
-        icon: si-github
-      - title: Docs
-        description: Configuring & Usage Documentation
-        provider: Dashy.to
-        icon: far fa-book
-        url: https://dashy.to/docs
+      - title: Recipes
+        description: Family recipe collection
+        url: http://recipes.home.arpa
+        icon: fas fa-utensils
+      - title: Inventory
+        description: Books, games, cards, and other collections
+        url: http://inventory.home.arpa
+        icon: fas fa-boxes-stacked
+      - title: Notes
+        description: Shared sticky notes
+        url: http://notes.home.arpa
+        icon: fas fa-note-sticky
+      - title: One Chicago
+        description: Crossover watch order and progress
+        url: http://one-chicago.home.arpa
+        icon: fas fa-tv
+      - title: Journal
+        description: Monthly and yearly entries
+        url: http://journal.home.arpa
+        icon: fas fa-book
+      - title: Workout
+        description: Strength and running log
+        url: http://workout.home.arpa
+        icon: fas fa-dumbbell
+      - title: Career
+        description: Education and entrepreneurship timeline
+        url: http://career.home.arpa
+        icon: fas fa-route
+      - title: Bucket List
+        description: Shared goals and experiences
+        url: http://bucketlist.home.arpa
+        icon: fas fa-list-check
 
-  - name: Support Dashy
-    icon: fas fa-heart
-    displayData:
-      itemSize: large
-    widgets:
-      - type: image
-        label: Dashy is made possible thanks to our awesome sponsors
-        options:
-          imagePath: https://readme-contribs.as93.net/sponsors/lissy93?perRow=5&shape=squircle
+  - name: K3s Cluster
+    icon: fas fa-cubes
     items:
-      - title: Sponsor
-        url: https://github.com/sponsors/lissy93
-        description: Sponsor @Lissy93 on GitHub to support with ongoing development of Dashy
-        icon: 🩷
-        color: '#ff78d1'
-        backgroundColor: '#c30c844a'
+      - title: Kubernetes Dashboard
+        description: Cluster control plane
+        url: https://kubernetes.home.arpa
+        statusCheck: true
+        statusCheckUrl: https://kubernetes.home.arpa
+        icon: fas fa-server
+      - title: Prometheus
+        description: Cluster metrics and targets
+        url: https://prometheus.home.arpa
+        statusCheck: true
+        icon: fas fa-chart-line
 
-  - name: Latest Updates
-    icon: fas fa-code-branch
-    displayData:
-      cols: 1
-      rows: 3
-      cutToHeight: true
+  - name: Pi-hole
+    icon: fas fa-shield-halved
     widgets:
-      - type: rss-feed
-        useProxy: true
+      - type: pi-hole-stats-v6
         options:
-          rssUrl: https://github.com/lissy93/dashy/releases.atom
-          parseLocally: true
-          limit: 5
+          hostname: http://pi.hole
+          apiKey: REPLACE_WITH_PIHOLE_APP_PASSWORD
+    items:
+      - title: Pi-hole Admin
+        description: DNS and ad-blocking dashboard
+        url: http://pi.hole/admin
+        icon: fas fa-filter
+
+  - name: Server
+    icon: fas fa-computer
+    widgets:
+      - type: gl-current-cpu
+        options:
+          hostname: http://server.home.arpa:61208
+      - type: gl-current-mem
+        options:
+          hostname: http://server.home.arpa:61208
+      - type: gl-system-load
+        options:
+          hostname: http://server.home.arpa:61208
+    items:
+      - title: Glances
+        description: Server resource and process monitor
+        url: http://server.home.arpa:61208
+        icon: fas fa-gauge-high

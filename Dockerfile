@@ -22,14 +22,14 @@ ARG VERSION=dev
 ARG REVISION
 ARG CREATED
 
-LABEL org.opencontainers.image.title="Dashy" \
-      org.opencontainers.image.description="The self-hosted dashboard" \
-      org.opencontainers.image.url="https://dashy.to" \
-      org.opencontainers.image.documentation="https://dashy.to/docs" \
-      org.opencontainers.image.source="https://github.com/lissy93/dashy" \
+LABEL org.opencontainers.image.title="homelab-homepage" \
+      org.opencontainers.image.description="Private homelab landing page and service dashboard" \
+      org.opencontainers.image.url="https://github.com/alexiscarbillet/homelab-homepage" \
+      org.opencontainers.image.documentation="https://github.com/alexiscarbillet/homelab-homepage#readme" \
+      org.opencontainers.image.source="https://github.com/alexiscarbillet/homelab-homepage" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.authors="Alicia Sykes <alicia@omg.lol>" \
-      org.opencontainers.image.vendor="Alicia Sykes" \
+      org.opencontainers.image.authors="homelab-homepage contributors" \
+      org.opencontainers.image.vendor="homelab" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.revision="${REVISION}" \
       org.opencontainers.image.created="${CREATED}"

@@ -55,7 +55,7 @@ const {
 
 const emptyConfig = {
   appConfig: {},
-  pageInfo: { title: 'Dashy' },
+  pageInfo: { title: 'Homelab' },
   sections: [],
 };
 

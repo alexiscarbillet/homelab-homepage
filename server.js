@@ -1,6 +1,6 @@
 /**
- * This is the main entry point for the web server which serves Dashy
- * Reads some config, runs some checks, prints a lil welcome, starts server
+ * Main entry point for the Homelab Homepage web server.
+ * Reads config, runs checks, logs startup details, and starts the server.
  * Registers the Express app.js, which has all the routes, middleware, auth
  * Note: The app must first be built (yarn build) before this script is run
  * */
@@ -9,6 +9,8 @@ const dns = require('dns');
 const os = require('os');
 const http = require('http');
 
+process.env.HOMELAB_JSON_LOGS = 'true';
+const logger = require('./services/utils/json-logger');
 const app = require('./services/app');
 const sslServer = require('./services/utils/ssl-server');
 const printMessage = require('./services/utils/print-message');
@@ -27,10 +29,13 @@ const printWelcomeMessage = () => {
   dns.promises.lookup(os.hostname())
     .then(({ address }) => {
       const ip = process.env.HOST || address || 'localhost';
-      console.log(printMessage(ip, port, isDocker)); // eslint-disable-line no-console
+      logger.info('server_started', {
+        address: printMessage(ip, port, isDocker),
+        port: Number(port),
+      });
     })
     .catch(() => {
-      console.log(`Dashy server has started (${port})`); // eslint-disable-line no-console
+      logger.info('server_started', { port: Number(port) });
     });
 };
 
@@ -40,7 +45,10 @@ http.createServer(app)
     printWelcomeMessage();
   })
   .on('error', (err) => {
-    console.warn('Unable to start Dashy\'s Node server\n', err); // eslint-disable-line no-console
+    logger.error('server_start_failed', {
+      message: err.message,
+      code: err.code,
+    });
   });
 
 /* Check, and if possible start SSL server too */

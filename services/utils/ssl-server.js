@@ -1,6 +1,7 @@
 const fs = require('fs');
 const util = require('util');
 const https = require('https');
+const logger = require('./json-logger');
 
 const promise = util.promisify;
 const stat = promise(fs.stat);
@@ -17,11 +18,14 @@ const SSLPort = process.env.SSL_PORT || (isDocker ? 443 : 4001);
 const redirectHttps = process.env.REDIRECT_HTTPS !== 'false';
 
 const printNotSoGood = (msg) => {
-  console.log(`SSL Not Enabled: ${msg}`);
+  logger.warn('https_server_disabled', { reason: msg });
 };
 
 const printSuccess = () => {
-  console.log(`🔐 HTTPS server successfully started (port: ${SSLPort} ${isDocker ? 'of container' : ''})`);
+  logger.info('https_server_started', {
+    port: Number(SSLPort),
+    container: isDocker,
+  });
 };
 
 // Check if the SSL certs are present and SSL should be enabled

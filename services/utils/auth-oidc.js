@@ -14,6 +14,7 @@
 
 const fs = require('fs');
 const yaml = require('./yaml');
+const logger = require('./json-logger');
 const { createRemoteJWKSet, jwtVerify } = require('jose');
 
 /* Normalise the OIDC / Keycloak block from conf.yml into a unified shape.
@@ -23,7 +24,7 @@ function loadOidcSettings(authConfig) {
 
   if (authConfig.enableOidc && authConfig.oidc) {
     if (authConfig.oidc.disableServerSideCheck) {
-      console.warn('[auth-oidc] disableServerSideCheck is set, skipping auth check'); // eslint-disable-line no-console
+      logger.warn('oidc_server_side_check_disabled');
       return null;
     }
     const {
@@ -117,7 +118,7 @@ function createOidcMiddleware(settings, { permissive = false } = {}) {
   return async (req, res, next) => {
     const header = req.headers.authorization || '';
     if (/^Basic\s+/i.test(header)) {
-      console.warn('[auth-oidc] expected Bearer token, received Basic auth header'); // eslint-disable-line no-console
+      logger.warn('oidc_basic_auth_header_received');
     }
     const match = header.match(/^Bearer\s+(.+)$/i);
     if (!match) return next(); // No token attached, let downstream gates decide
@@ -138,7 +139,9 @@ function createOidcMiddleware(settings, { permissive = false } = {}) {
       };
       return next();
     } catch (e) {
-      console.warn('[auth-oidc] token verification failed:', e.message || e); // eslint-disable-line no-console
+      logger.warn('oidc_token_verification_failed', {
+        message: e.message || String(e),
+      });
       if (permissive) return next();
       return res.status(401).json({
         success: false,
@@ -169,7 +172,7 @@ function maybeBootstrapConfig(filePath, opts) {
       enableServiceWorker: full.appConfig?.enableServiceWorker,
       enableAuthProxyCompat: full.appConfig?.enableAuthProxyCompat,
     },
-    pageInfo: { title: `Login | ${full.pageInfo?.title || 'Dashy'}` },
+    pageInfo: { title: `Login | ${full.pageInfo?.title || 'Homelab'}` },
   });
 }
 

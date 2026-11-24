@@ -3,6 +3,7 @@
  */
 const path = require('path');
 const { maybeBootstrapConfig } = require('../utils/auth-oidc');
+const logger = require('../utils/json-logger');
 
 const rootDir = path.join(__dirname, '..', '..');
 
@@ -28,7 +29,10 @@ module.exports = ({ bootstrapAuth, authIsConfigured, guestAccessOn }) => {
         });
         if (stripped) return res.type('text/yaml').send(stripped);
       } catch (e) {
-        console.warn(`Failed to read or parse ${file}`, e);
+        logger.error('config_read_failed', {
+          file,
+          message: e.message || String(e),
+        });
         return res.status(500).json({ success: false, message: 'Could not read config' });
       }
       // Not authenticated, not main conf.yml

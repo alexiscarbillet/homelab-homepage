@@ -1,12 +1,12 @@
 /**
  * Builds the OpenSearch descriptor document, which lets browsers offer
- * Dashy as a keyword search engine, for jumping to items by their alias
+ * the homepage as a keyword search engine, for jumping to items by their alias
  */
 
 const { originFromRequest } = require('../utils/request-origin');
 
 /* Must match the title on index.html's <link rel="search">, which browsers check on discovery */
-const SHORT_NAME = 'Dashy';
+const SHORT_NAME = 'Homelab';
 
 /* Escape a value for safe inclusion in XML text or an attribute */
 const xmlEscape = (input) => String(input ?? '').replace(

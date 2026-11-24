@@ -7,6 +7,7 @@ const fs = require('fs'); // For opening + reading files
 const path = require('path'); // For resolving the config file path
 const yaml = require('./yaml'); // For parsing YAML
 const Ajv = require('ajv'); // For validating with schema
+const logger = process.env.HOMELAB_JSON_LOGS === 'true' ? require('./json-logger') : null;
 
 const schema = require('../../src/utils/config/ConfigSchema.json');
 
@@ -50,13 +51,26 @@ const setIsValidVariable = (isValid) => {
 
 /* Start the validation */
 const validate = (config) => {
-  logToConsole('\nChecking config file against schema...');
   const valid = ajv.validate(schema, config);
+  setIsValidVariable(valid);
+  if (logger) {
+    if (valid) {
+      logger.info('config_validation_succeeded');
+    } else {
+      logger.error('config_validation_failed', {
+        issues: (ajv.errors || []).map(({ instancePath, message, params }) => ({
+          instancePath,
+          message,
+          params,
+        })),
+      });
+    }
+    return;
+  }
+  logToConsole('\nChecking config file against schema...');
   if (valid) {
-    setIsValidVariable(true);
     logToConsole(successMsg());
   } else {
-    setIsValidVariable(false);
     logToConsole(errorMsg(ajv.errors));
   }
 };
@@ -71,6 +85,15 @@ const bigError = () => {
 
 /* Given an error object, prints helpful info to the user */
 const printFileReadError = (e) => {
+  if (logger) {
+    logger.error('config_read_failed', {
+      code: e.code,
+      message: e.reason || e.message || String(e),
+      line: e.mark ? e.mark.line + 1 : undefined,
+      column: e.mark ? e.mark.column + 1 : undefined,
+    });
+    return;
+  }
   let customError = '';
   if (e.mark) { // YAML syntax error
     customError = `\x1b[33m\x1b[4m⚠️ Error on line ${e.mark.line}, column ${e.mark.column}: `

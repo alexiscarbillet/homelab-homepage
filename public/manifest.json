@@ -1,6 +1,6 @@
 {
-  "name": "Dashy Web",
-  "short_name": "Dashy",
+  "name": "Homelab Homepage",
+  "short_name": "Homelab",
   "description": "A Dashboard for your Homelab",
   "scope": "/",
   "start_url": "./",

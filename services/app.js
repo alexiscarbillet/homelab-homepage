@@ -21,9 +21,6 @@ const configSchema = require('../src/utils/config/ConfigSchema.json');
 /* Import NPM dependencies */
 const yaml = require('./utils/yaml');
 
-/* Kick of some basic checks */
-require('./utils/update-checker'); // Checks if there are any updates available, prints message
-
 let config = require('./utils/config-validator'); // Validate config file and load result
 
 /* Include route handlers for API endpoints */
@@ -41,9 +38,12 @@ const { apiEnabledGate, apiErrorHandler, createApiRouter } = require('./endpoint
 
 const { loadOidcSettings, createOidcMiddleware } = require('./utils/auth-oidc');
 const isTrustedProxy = require('./utils/trusted-proxy');
+const logger = require('./utils/json-logger');
+const { metricsHandler, requestMetricsMiddleware } = require('./utils/telemetry');
 
 /* Service endpoint URL paths (see also serviceEndpoints in src/utils/config/defaults.js) */
 const ENDPOINTS = {
+  metrics: '/metrics',
   health: '/healthz',
   statusPing: '/status-ping',
   statusCheck: '/status-check',
@@ -65,9 +65,12 @@ catch { /* non-fatal — fall back to 'unknown' */ }
 /* Indicates for the webpack config, that running as a server */
 process.env.IS_SERVER = 'True';
 
-/* Just console.warns an error */
+/* Log non-fatal server configuration warnings. */
 const printWarning = (msg, error) => {
-  console.warn(`\x1b[103m\x1b[34m${msg}\x1b[0m\n`, error || ''); // eslint-disable-line no-console
+  logger.warn('server_warning', {
+    message: msg,
+    error: error ? String(error.message || error) : undefined,
+  });
 };
 
 /* Send a response body if the stream is already closed, with optional status */
@@ -87,7 +90,9 @@ const errBody = (e) => JSON.stringify({
 
 /* Catch any possible unhandled error. Shouldn't ever happen! */
 process.on('unhandledRejection', (reason) => {
-  printWarning('Unhandled promise rejection in server', reason);
+  logger.error('unhandled_rejection', {
+    reason: String(reason && reason.message ? reason.message : reason),
+  });
 });
 
 /* Load appConfig.auth from config (if present) for authorization purposes */
@@ -241,6 +246,8 @@ const proxyEndpointsGate = (req, res, next) => {
 };
 
 const app = express()
+  .use(requestMetricsMiddleware)
+  .get(ENDPOINTS.metrics, metricsHandler)
   .get(ENDPOINTS.health, (req, res) => {
     res.set('Cache-Control', 'no-store').status(200).json({
       status: 'ok',

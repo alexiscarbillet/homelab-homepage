@@ -5,6 +5,7 @@
  */
 
 const request = require('../utils/request');
+const logger = require('../utils/json-logger');
 const { validateTargetUrl } = request;
 
 // If reference to env var is present, substitute for env var value if set
@@ -15,8 +16,7 @@ const resolvePlaceholder = (name) => {
   if (value !== undefined) return value;
   if (!warnedPlaceholders.has(name)) {
     warnedPlaceholders.add(name);
-    // eslint-disable-next-line no-console
-    console.warn(`[cors-proxy] Env-var placeholder '${name}' is referenced but not set`);
+    logger.warn('config_env_placeholder_missing', { name });
   }
   return name;
 };
