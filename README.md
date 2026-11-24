@@ -1,17 +1,26 @@
 # homelab-homepage
 
-Self-hosted landing page for the homelab.
+A private homelab landing page based on [Dashy](https://github.com/Lissy93/dashy), with a custom service catalog and operational telemetry.
 
 ## Scope
-- Central, configurable links to homelab services.
-- At-a-glance K3s cluster status.
-- Pi-hole and server health widgets.
-- Responsive layout suitable for desktop and mobile.
 
-## Operations
-- Expose Prometheus metrics at `/metrics`.
-- Emit structured JSON logs for VictoriaLogs.
-- Keep secrets out of the service catalog and client bundle.
+- Central links to homelab services and the custom `homelab-*` apps.
+- K3s cluster status links and health indicators.
+- Pi-hole and server monitoring widgets.
+- Prometheus metrics at `/metrics` and structured JSON server logs.
 
-## Status
-Repository starter; application implementation is pending. This is a clean custom project, not a fork.
+## Development
+
+This project uses Node.js 24 and Yarn 1. Install dependencies with `corepack yarn install`, then run:
+
+```sh
+corepack yarn dev
+corepack yarn test
+corepack yarn build
+```
+
+Configure service URLs and integration credentials in the local `user-data/conf.yml` and environment. Do not commit credentials.
+
+## Upstream and license
+
+This repository incorporates Dashy, Copyright (c) Alicia Sykes. The upstream MIT license is retained in [`LICENSE`](./LICENSE). Homelab-specific changes are maintained in this private repository.
