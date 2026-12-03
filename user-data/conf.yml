@@ -32,6 +32,10 @@ sections:
         description: Crossover watch order and progress
         url: http://one-chicago.home.arpa
         icon: fas fa-tv
+      - title: Travel Atlas
+        description: Places visited by Alexis and Larissa
+        url: https://map.lab.internal
+        icon: fas fa-globe
       - title: Journal
         description: Monthly and yearly entries
         url: http://journal.home.arpa
