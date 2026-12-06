@@ -6,6 +6,8 @@ pageInfo:
       path: https://grafana.lab.internal
     - title: Alerts
       path: https://alerts.lab.internal
+    - title: Argo CD
+      path: https://argocd.lab.internal
 
 # This file is served to the browser: never put passwords or API keys here.
 # A Pi-hole stats widget needs a server-side proxy reading a Kubernetes Secret
@@ -13,80 +15,95 @@ pageInfo:
 
 appConfig:
   theme: colorful
+  # Icons are our own SVGs in public/item-icons (tools/make_icons.py), referred to by file name:
+  # they always load. Font Awesome would come from its kit CDN (page-view limits), so it is off.
+  enableFontAwesome: false
   statusCheck: true
   statusCheckInterval: 300
 
 sections:
   - name: Household apps
-    icon: fas fa-layer-group
+    icon: section-apps.svg
     items:
       - title: Notes
         description: Shared sticky notes
         url: https://notes.lab.internal
-        icon: fas fa-note-sticky
+        icon: notes.svg
       - title: Journal
         description: Monthly and yearly entries
         url: https://journal.lab.internal
-        icon: fas fa-book
+        icon: journal.svg
       - title: Workout
         description: Strength and running log
         url: https://workout.lab.internal
-        icon: fas fa-dumbbell
+        icon: workout.svg
       - title: Bucket List
         description: Shared goals and experiences
         url: https://bucketlist.lab.internal
-        icon: fas fa-list-check
+        icon: bucketlist.svg
       - title: One Chicago
         description: Crossover watch order and progress
         url: https://one-chicago.lab.internal
-        icon: fas fa-tv
+        icon: one-chicago.svg
       - title: Travel Atlas
         description: Places visited by Alexis and Larissa
         url: https://map.lab.internal
-        icon: fas fa-globe
+        icon: map.svg
+      - title: Chess
+        description: Polgar puzzles, games online or on one device
+        url: https://chess.lab.internal
+        icon: chess.svg
+      - title: Sudoku
+        description: Six ranks, progress saved as you play
+        url: https://sudoku.lab.internal
+        icon: sudoku.svg
 
   - name: Not deployed yet
-    icon: fas fa-hourglass-half
+    icon: section-pending.svg
     displayData:
       collapsed: true
     items:
       - title: Recipes
         description: Family recipe collection (Mealie, GitOps pending)
-        icon: fas fa-utensils
+        icon: recipes.svg
         statusCheck: false
       - title: Inventory
         description: Physical collections (Koillection + PostgreSQL, GitOps pending)
-        icon: fas fa-boxes-stacked
+        icon: inventory.svg
         statusCheck: false
       - title: Library
         description: eBooks and console games (Koillection, GitOps pending)
-        icon: fas fa-book-open
+        icon: library.svg
         statusCheck: false
       - title: Career
         description: Education and entrepreneurship timeline (static, GitOps pending)
-        icon: fas fa-route
+        icon: career.svg
         statusCheck: false
 
   - name: Cluster
-    icon: fas fa-cubes
+    icon: section-cluster.svg
     items:
+      - title: Argo CD
+        description: GitOps sync status of every app
+        url: https://argocd.lab.internal
+        icon: argocd.svg
       - title: Grafana
         description: Dashboards (metrics and logs)
         url: https://grafana.lab.internal
-        icon: fas fa-chart-line
+        icon: grafana.svg
       - title: Alerts
         description: Alertmanager, firing alerts and silences
         url: https://alerts.lab.internal
-        icon: fas fa-bell
+        icon: alerts.svg
       - title: VictoriaMetrics
         description: Metrics query UI (vmui)
         url: https://vm.lab.internal
-        icon: fas fa-database
+        icon: victoriametrics.svg
       - title: Logs
         description: VictoriaLogs query UI
         url: https://logs.lab.internal
-        icon: fas fa-scroll
+        icon: logs.svg
       - title: Workflows
         description: Argo Workflows, self-healing and backups
         url: https://workflows.lab.internal
-        icon: fas fa-gears
+        icon: workflows.svg

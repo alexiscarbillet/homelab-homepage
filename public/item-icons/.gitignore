@@ -5,3 +5,5 @@
 *
 # Except this file
 !.gitignore
+# Homelab: our icons (tools/make_icons.py) are committed.
+!*.svg
