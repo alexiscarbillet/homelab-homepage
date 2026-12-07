@@ -49,6 +49,10 @@ sections:
         description: Places visited by Alexis and Larissa
         url: https://map.lab.internal
         icon: map.svg
+      - title: Games
+        description: Chess, sudoku, word games, tic-tac-toe, number target and darts
+        url: https://games.lab.internal
+        icon: games.svg
       - title: Chess
         description: Polgar puzzles, games online or on one device
         url: https://chess.lab.internal

@@ -19,6 +19,9 @@ ICONS = {
     "bucketlist": ("#2a9d8f", f'<path {LINE} d="M17 22l3 3 6-6 M32 22h15 M17 38l3 3 6-6 M32 38h15"/>'),
     "one-chicago": ("#c0392b", f'<path {LINE} d="M16 22h32a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V24a2 2 0 0 1 2-2z M26 50h12 M32 44v6 M25 12l7 9 7-9"/>'),
     "map": ("#1e88e5", f'<circle cx="32" cy="32" r="16" {LINE}/><path {LINE} d="M32 16c-8 8-8 24 0 32 M32 16c8 8 8 24 0 32 M16 32h32 M19 24h26 M19 40h26"/>'),
+    "games": ("#d81b60", f'<rect x="16" y="16" width="32" height="32" rx="6" {LINE}/>'
+              '<circle cx="24" cy="24" r="3" fill="#fff"/><circle cx="32" cy="32" r="3" fill="#fff"/><circle cx="40" cy="40" r="3" fill="#fff"/>'
+              '<circle cx="40" cy="24" r="3" fill="#fff"/><circle cx="24" cy="40" r="3" fill="#fff"/>'),
     "chess": ("#4e7c31", '<path fill="#fff" d="M21 49h23v-4c0-6-3-10-3-16 0-8-5-13-12-14l-2-4-3 5c-4 2-7 6-8 11l-2 6 3 3 5-2 4-2c1 4-2 6-5 9-3 3-3 5-3 8z"/>'
                           '<circle cx="28" cy="21" r="2" fill="#4e7c31"/><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M18 52h28"/>'),
     "sudoku": ("#3949ab", f'<rect x="15" y="15" width="34" height="34" rx="2" {LINE}/>'
