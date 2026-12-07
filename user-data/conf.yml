@@ -46,7 +46,7 @@ sections:
         url: https://one-chicago.lab.internal
         icon: one-chicago.svg
       - title: Travel Atlas
-        description: Places visited by Alexis and Larissa
+        description: Countries and regions we have visited
         url: https://map.lab.internal
         icon: map.svg
       - title: Games
