@@ -53,14 +53,6 @@ sections:
         description: Chess, sudoku, word games, tic-tac-toe, number target and darts
         url: https://games.lab.internal
         icon: games.svg
-      - title: Chess
-        description: Polgar puzzles, games online or on one device
-        url: https://chess.lab.internal
-        icon: chess.svg
-      - title: Sudoku
-        description: Six ranks, progress saved as you play
-        url: https://sudoku.lab.internal
-        icon: sudoku.svg
 
   - name: Not deployed yet
     icon: section-pending.svg

@@ -1,7 +1,7 @@
 """Writes public/item-icons/*.svg: one self-contained icon per homepage item and section.
 
 Local files, so the icons show without Font Awesome's kit (a CDN with page-view limits) or any
-other CDN: conf.yml refers to them by file name (icon: chess.svg). Each icon is a coloured tile
+other CDN: conf.yml refers to them by file name (icon: games.svg). Each icon is a coloured tile
 with a white line symbol on a 64x64 grid. Run after adding a service:
     python tools/make_icons.py
 """
@@ -22,14 +22,6 @@ ICONS = {
     "games": ("#d81b60", f'<rect x="16" y="16" width="32" height="32" rx="6" {LINE}/>'
               '<circle cx="24" cy="24" r="3" fill="#fff"/><circle cx="32" cy="32" r="3" fill="#fff"/><circle cx="40" cy="40" r="3" fill="#fff"/>'
               '<circle cx="40" cy="24" r="3" fill="#fff"/><circle cx="24" cy="40" r="3" fill="#fff"/>'),
-    "chess": ("#4e7c31", '<path fill="#fff" d="M21 49h23v-4c0-6-3-10-3-16 0-8-5-13-12-14l-2-4-3 5c-4 2-7 6-8 11l-2 6 3 3 5-2 4-2c1 4-2 6-5 9-3 3-3 5-3 8z"/>'
-                          '<circle cx="28" cy="21" r="2" fill="#4e7c31"/><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M18 52h28"/>'),
-    "sudoku": ("#3949ab", f'<rect x="15" y="15" width="34" height="34" rx="2" {LINE}/>'
-                          '<path fill="none" stroke="#fff" stroke-width="2" d="M26.3 15v34 M37.7 15v34 M15 26.3h34 M15 37.7h34"/>'
-                          '<text x="32" y="36" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">9</text>'
-                          '<text x="20.6" y="24.6" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">4</text>'
-                          '<text x="43.4" y="47.4" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">1</text>'),
-    # Not deployed yet
     "recipes": ("#ef6c00", f'<path {LINE} d="M22 14v11a5 5 0 0 0 10 0V14 M27 14v36 M43 14c-6 4-6 15 0 19v17"/>'),
     "inventory": ("#8d6e63", f'<path {LINE} d="M14 33h17v16H14z M33 33h17v16H33z M23.5 15h17v16h-17z"/>'),
     "library": ("#00897b", f'<path {LINE} d="M32 20c-5-4-12-5-18-4v28c6-1 13 0 18 4 5-4 12-5 18-4V16c-6-1-13 0-18 4z M32 20v28"/>'),
