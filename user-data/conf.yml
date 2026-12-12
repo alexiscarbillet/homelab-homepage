@@ -18,8 +18,11 @@ appConfig:
   # Icons are our own SVGs in public/item-icons (tools/make_icons.py), referred to by file name:
   # they always load. Font Awesome would come from its kit CDN (page-view limits), so it is off.
   enableFontAwesome: false
-  statusCheck: true
-  statusCheckInterval: 300
+  # Off: the checks run in this server's pod, which has no client certificate, so every site would
+  # look down. The lab's uptime probes (Grafana, Network / Lab endpoints) do this job.
+  statusCheck: false
+  # The configuration is this file, in Git: no saving from the browser.
+  preventWriteToDisk: true
 
 sections:
   - name: Household apps
@@ -53,28 +56,26 @@ sections:
         description: Chess, sudoku, word games, tic-tac-toe, number target and darts
         url: https://games.lab.internal
         icon: games.svg
-
-  - name: Not deployed yet
-    icon: section-pending.svg
-    displayData:
-      collapsed: true
-    items:
       - title: Recipes
-        description: Family recipe collection (Mealie, GitOps pending)
+        description: Family recipe collection
+        url: https://recipes.lab.internal
         icon: recipes.svg
-        statusCheck: false
       - title: Inventory
-        description: Physical collections (Koillection + PostgreSQL, GitOps pending)
+        description: Household goods, photos and receipts
+        url: https://inventory.lab.internal
         icon: inventory.svg
-        statusCheck: false
       - title: Library
-        description: eBooks and console games (Koillection, GitOps pending)
+        description: eBooks and console games
+        url: https://library.lab.internal
         icon: library.svg
-        statusCheck: false
       - title: Career
-        description: Education and entrepreneurship timeline (static, GitOps pending)
+        description: Education and career roadmap
+        url: https://career.lab.internal
         icon: career.svg
-        statusCheck: false
+      - title: Writing
+        description: The book, updated from Git
+        url: https://writing.lab.internal
+        icon: writing.svg
 
   - name: Cluster
     icon: section-cluster.svg
@@ -103,3 +104,7 @@ sections:
         description: Argo Workflows, self-healing and backups
         url: https://workflows.lab.internal
         icon: workflows.svg
+      - title: Notifications
+        description: ntfy, alerts for the phone
+        url: https://ntfy.lab.internal
+        icon: ntfy.svg
