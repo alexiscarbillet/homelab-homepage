@@ -6,15 +6,19 @@ A private homelab landing page based on [Dashy](https://github.com/Lissy93/dashy
 
 - Central links to homelab services and the custom `homelab-*` apps.
 - K3s cluster status links and health indicators.
-- Pi-hole and server monitoring widgets.
+- Pi-hole and server monitoring widgets (planned with the Raspberry Pi).
 - Prometheus metrics at `/metrics` and structured JSON server logs.
 
 ## Configuration
 
-- Service URLs use `home.arpa` placeholders. Update `user-data/conf.yml` to match your local DNS and ingress routes.
-- The K3s links provide availability indicators for the cluster dashboard and Prometheus.
-- The Pi-hole v6 widget requires an application password. Replace the placeholder locally and do not commit the real value. Dashy serves its configuration to browsers, so only use this widget on a trusted, authenticated home network.
-- The server widgets expect Glances in web-server mode at `http://server.home.arpa:61208`.
+- The links are in `user-data/conf.yml`, baked into the image: to change one, edit the file and merge. Saving from the browser is off (`preventWriteToDisk`).
+- Icons are local SVGs: add one in `tools/make_icons.py` and run it.
+- Never put a password or API key in `conf.yml`: it is served to the browser.
+- Status dots are off (`statusCheck: false`): the pod has no client certificate, so every site would look down.
+
+## Deployment
+
+`homelab-publish.yml` tests and pushes `ghcr.io/<owner>/homelab-homepage:sha-<commit>` on each push to main. The cluster runs it with a read-only root filesystem, no capabilities and `DISABLE_PROXY_ENDPOINTS=true` (no outbound requests).
 
 ## Development
 

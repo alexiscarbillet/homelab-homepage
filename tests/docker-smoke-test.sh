@@ -62,14 +62,14 @@ check "http://localhost:$PORT/" "<title>"
 check "http://localhost:$PORT/conf.yml" "pageInfo"
 check "http://localhost:$PORT/system-info" "meta"
 
-# Save a new config, and verify that changes took effect
-curl -sf -X POST -H "Content-Type: application/json" \
+# Homelab: the configuration lives in Git (appConfig.preventWriteToDisk), so saving is refused
+SAVE_STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST -H "Content-Type: application/json" \
   -d '{"config":"pageInfo:\n  title: Smoke Test\nsections: []\n"}' \
-  "http://localhost:$PORT/config-manager/save" | grep -q '"success":true' \
-  || fail "POST /config-manager/save did not return success"
+  "http://localhost:$PORT/config-manager/save")
+[ "$SAVE_STATUS" = "403" ] || fail "/config-manager/save expected 403, got $SAVE_STATUS"
 curl -sf "http://localhost:$PORT/conf.yml" | grep -q "Smoke Test" \
-  || fail "conf.yml does not reflect saved content"
-echo "OK: POST /config-manager/save (write verified)"
+  && fail "conf.yml was changed by a refused save"
+echo "OK: POST /config-manager/save (refused)"
 
 # CORS proxy validates requests
 PROXY_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:$PORT/cors-proxy")

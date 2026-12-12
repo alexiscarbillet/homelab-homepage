@@ -26,7 +26,9 @@ ICONS = {
     "inventory": ("#8d6e63", f'<path {LINE} d="M14 33h17v16H14z M33 33h17v16H33z M23.5 15h17v16h-17z"/>'),
     "library": ("#00897b", f'<path {LINE} d="M32 20c-5-4-12-5-18-4v28c6-1 13 0 18 4 5-4 12-5 18-4V16c-6-1-13 0-18 4z M32 20v28"/>'),
     "career": ("#5e35b1", f'<circle cx="18" cy="46" r="3" {LINE}/><path {LINE} d="M22 45c8-2 6-11 13-12 6-1 7-5 8-9 M43 14v16 M43 14h9l-3 4 3 4h-9"/>'),
+    "writing": ("#3949ab", f'<path {LINE} d="M16 48l3-11 22-22 8 8-22 22z M36 20l8 8 M32 49h16"/>'),
     # Cluster
+    "ntfy": ("#338574", f'<path {LINE} d="M18 16h28a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H28l-10 7v-7a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z M23 25l6 5-6 5 M33 36h8"/>'),
     "grafana": ("#f46800", f'<path {LINE} d="M16 16v32h32 M21 40l8-11 7 6 11-15"/>'),
     "alerts": ("#e53935", f'<path {LINE} d="M22 41V30a10 10 0 0 1 20 0v11l4 4H18z M28 49a4 4 0 0 0 8 0"/>'),
     "victoriametrics": ("#5c4ee5", f'<ellipse cx="32" cy="20" rx="14" ry="5" {LINE}/><path {LINE} d="M18 20v24c0 3 6 5 14 5s14-2 14-5V20 M18 32c0 3 6 5 14 5s14-2 14-5"/>'),
@@ -37,7 +39,6 @@ ICONS = {
                            '<circle cx="32" cy="32" r="4" fill="#fff"/>'),
     # Section headers
     "section-apps": ("#455a64", f'<path {LINE} d="M16 16h13v13H16z M35 16h13v13H35z M16 35h13v13H16z M35 35h13v13H35z"/>'),
-    "section-pending": ("#78909c", f'<path {LINE} d="M20 14h24 M20 50h24 M22 14c0 10 10 12 10 18s-10 8-10 18 M42 14c0 10-10 12-10 18s10 8 10 18"/>'),
     "section-cluster": ("#37474f", f'<path {LINE} d="M32 12l17 10v20L32 52 15 42V22z M15 22l17 10 17-10 M32 32v20"/>'),
 }
 
