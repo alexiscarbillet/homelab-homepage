@@ -18,6 +18,7 @@ ICONS = {
                            f'<path {LINE} d="M24 32h16"/>'),
     "bucketlist": ("#2a9d8f", f'<path {LINE} d="M17 22l3 3 6-6 M32 22h15 M17 38l3 3 6-6 M32 38h15"/>'),
     "one-chicago": ("#c0392b", f'<path {LINE} d="M16 22h32a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V24a2 2 0 0 1 2-2z M26 50h12 M32 44v6 M25 12l7 9 7-9"/>'),
+    "movies": ("#b7791f", f'<path {LINE} d="M14 28h36v20H14z M14 28l3-11 35 5-2 6 M25 18l-4 10 M36 20l-4 8 M47 21l-4 7"/>'),
     "map": ("#1e88e5", f'<circle cx="32" cy="32" r="16" {LINE}/><path {LINE} d="M32 16c-8 8-8 24 0 32 M32 16c8 8 8 24 0 32 M16 32h32 M19 24h26 M19 40h26"/>'),
     "games": ("#d81b60", f'<rect x="16" y="16" width="32" height="32" rx="6" {LINE}/>'
               '<circle cx="24" cy="24" r="3" fill="#fff"/><circle cx="32" cy="32" r="3" fill="#fff"/><circle cx="40" cy="40" r="3" fill="#fff"/>'

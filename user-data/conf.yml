@@ -48,6 +48,10 @@ sections:
         description: Crossover watch order and progress
         url: https://one-chicago.lab.internal
         icon: one-chicago.svg
+      - title: Movies
+        description: What to watch, what we have seen, and ratings
+        url: https://movies.lab.internal
+        icon: movies.svg
       - title: Travel Atlas
         description: Countries and regions we have visited
         url: https://map.lab.internal
