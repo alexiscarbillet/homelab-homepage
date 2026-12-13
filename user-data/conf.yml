@@ -48,6 +48,10 @@ sections:
         description: Crossover watch order and progress
         url: https://one-chicago.lab.internal
         icon: one-chicago.svg
+      - title: Movies
+        description: What to watch, what we have seen, and ratings
+        url: https://movies.lab.internal
+        icon: movies.svg
       - title: Travel Atlas
         description: Countries and regions we have visited
         url: https://map.lab.internal
@@ -85,7 +89,7 @@ sections:
         url: https://argocd.lab.internal
         icon: argocd.svg
       - title: Grafana
-        description: Dashboards (metrics and logs)
+        description: Dashboards (metrics, logs and traces)
         url: https://grafana.lab.internal
         icon: grafana.svg
       - title: Alerts
@@ -94,12 +98,16 @@ sections:
         icon: alerts.svg
       - title: VictoriaMetrics
         description: Metrics query UI (vmui)
-        url: https://vm.lab.internal
+        url: https://vm.lab.internal/vmui/
         icon: victoriametrics.svg
       - title: Logs
         description: VictoriaLogs query UI
-        url: https://logs.lab.internal
+        url: https://logs.lab.internal/select/vmui/
         icon: logs.svg
+      - title: Traces
+        description: Requests step by step (VictoriaTraces in Grafana)
+        url: https://grafana.lab.internal/d/homelab-traces
+        icon: traces.svg
       - title: Workflows
         description: Argo Workflows, self-healing and backups
         url: https://workflows.lab.internal

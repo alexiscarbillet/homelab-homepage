@@ -18,6 +18,7 @@ ICONS = {
                            f'<path {LINE} d="M24 32h16"/>'),
     "bucketlist": ("#2a9d8f", f'<path {LINE} d="M17 22l3 3 6-6 M32 22h15 M17 38l3 3 6-6 M32 38h15"/>'),
     "one-chicago": ("#c0392b", f'<path {LINE} d="M16 22h32a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V24a2 2 0 0 1 2-2z M26 50h12 M32 44v6 M25 12l7 9 7-9"/>'),
+    "movies": ("#b7791f", f'<path {LINE} d="M14 28h36v20H14z M14 28l3-11 35 5-2 6 M25 18l-4 10 M36 20l-4 8 M47 21l-4 7"/>'),
     "map": ("#1e88e5", f'<circle cx="32" cy="32" r="16" {LINE}/><path {LINE} d="M32 16c-8 8-8 24 0 32 M32 16c8 8 8 24 0 32 M16 32h32 M19 24h26 M19 40h26"/>'),
     "games": ("#d81b60", f'<rect x="16" y="16" width="32" height="32" rx="6" {LINE}/>'
               '<circle cx="24" cy="24" r="3" fill="#fff"/><circle cx="32" cy="32" r="3" fill="#fff"/><circle cx="40" cy="40" r="3" fill="#fff"/>'
@@ -33,6 +34,7 @@ ICONS = {
     "alerts": ("#e53935", f'<path {LINE} d="M22 41V30a10 10 0 0 1 20 0v11l4 4H18z M28 49a4 4 0 0 0 8 0"/>'),
     "victoriametrics": ("#5c4ee5", f'<ellipse cx="32" cy="20" rx="14" ry="5" {LINE}/><path {LINE} d="M18 20v24c0 3 6 5 14 5s14-2 14-5V20 M18 32c0 3 6 5 14 5s14-2 14-5"/>'),
     "logs": ("#00838f", f'<path {LINE} d="M20 14h24a2 2 0 0 1 2 2v32a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2z M24 23h16 M24 30h16 M24 37h16 M24 44h8"/>'),
+    "traces": ("#6a4fb3", f'<path {LINE} d="M14 18h22 M22 28h22 M30 38h14 M38 48h12"/>'),
     "workflows": ("#ef7b4d", f'<circle cx="19" cy="20" r="5" {LINE}/><circle cx="45" cy="20" r="5" {LINE}/><circle cx="32" cy="45" r="5" {LINE}/>'
                               f'<path {LINE} d="M24 20h16 M22 24l8 16 M42 24l-8 16"/>'),
     "argocd": ("#ef7b4d", f'<path {LINE} d="M45 26a14 14 0 0 0-25-5 M19 38a14 14 0 0 0 25 5 M18 13v8h8 M46 51v-8h-8"/>'
