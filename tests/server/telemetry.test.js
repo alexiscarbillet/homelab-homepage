@@ -18,7 +18,7 @@ describe('Prometheus telemetry', () => {
 
   it('writes JSON request logs without query-string values', async () => {
     const log = vi.spyOn(console, 'info').mockImplementation(() => {});
-    await request(app).get('/healthz?token=do-not-log');
+    await request(app).get('/no-such-page?token=do-not-log');
 
     const entry = JSON.parse(log.mock.calls[0][0]);
     expect(entry).toMatchObject({
@@ -26,9 +26,17 @@ describe('Prometheus telemetry', () => {
       service: 'homelab-homepage',
       event: 'http_request_completed',
       method: 'GET',
-      statusCode: 200,
     });
     expect(entry).not.toHaveProperty('path');
     expect(JSON.stringify(entry)).not.toContain('do-not-log');
+  });
+
+  it('does not log successful health checks', async () => {
+    const log = vi.spyOn(console, 'info').mockImplementation(() => {});
+    log.mockClear();
+    const res = await request(app).get('/healthz');
+
+    expect(res.status).toBe(200);
+    expect(log).not.toHaveBeenCalled();
   });
 });

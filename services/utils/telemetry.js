@@ -35,6 +35,9 @@ function requestMetricsMiddleware(req, res, next) {
 
     requestsTotal.inc(labels);
     requestDuration.observe(labels, durationSeconds);
+    // Successful health checks and monitoring checks are only counted, not logged.
+    const monitoring = req.path === '/healthz' || /^Blackbox-Exporter\//.test(req.get('user-agent') || '');
+    if (monitoring && res.statusCode < 400) return;
     logger.info('http_request_completed', {
       method: req.method,
       statusCode: res.statusCode,
