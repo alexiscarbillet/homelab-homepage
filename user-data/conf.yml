@@ -52,6 +52,10 @@ sections:
         description: What to watch, what we have seen, and ratings
         url: https://movies.lab.internal
         icon: movies.svg
+      - title: Series
+        description: Where we are in each series, and new episodes
+        url: https://series.lab.internal
+        icon: series.svg
       - title: Travel Atlas
         description: Countries and regions we have visited
         url: https://map.lab.internal
