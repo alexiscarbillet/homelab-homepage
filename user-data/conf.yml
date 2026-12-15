@@ -40,6 +40,10 @@ sections:
         description: Our resolutions for the year, and how far we are
         url: https://resolutions.lab.internal
         icon: resolutions.svg
+      - title: Cat company
+        description: Something on TV for the cat while we are away
+        url: https://cat.lab.internal
+        icon: cat.svg
       - title: Workout
         description: Strength and running log
         url: https://workout.lab.internal
