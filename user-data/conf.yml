@@ -36,6 +36,10 @@ sections:
         description: Monthly and yearly entries
         url: https://journal.lab.internal
         icon: journal.svg
+      - title: Resolutions
+        description: Our resolutions for the year, and how far we are
+        url: https://resolutions.lab.internal
+        icon: resolutions.svg
       - title: Workout
         description: Strength and running log
         url: https://workout.lab.internal

@@ -13,6 +13,7 @@ ICONS = {
     # Household apps
     "notes": ("#e0a100", f'<path {LINE} d="M18 16h28v20L36 46H18z M46 36H36v10 M24 25h16 M24 31h10"/>'),
     "journal": ("#7c5cd6", f'<path {LINE} d="M20 14h24a2 2 0 0 1 2 2v32a2 2 0 0 1-2 2H20z M26 14v36 M34 14v12l4-3 4 3V14"/>'),
+    "resolutions": ("#b4441c", f'<circle cx="32" cy="32" r="18" {LINE}/><circle cx="32" cy="32" r="9" {LINE}/><circle cx="32" cy="32" r="3" fill="#fff"/>'),
     "workout": ("#e4572e", '<rect x="17" y="20" width="7" height="24" rx="2" fill="#fff"/><rect x="40" y="20" width="7" height="24" rx="2" fill="#fff"/>'
                            '<rect x="11" y="26" width="5" height="12" rx="1.5" fill="#fff"/><rect x="48" y="26" width="5" height="12" rx="1.5" fill="#fff"/>'
                            f'<path {LINE} d="M24 32h16"/>'),
