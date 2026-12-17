@@ -69,7 +69,7 @@ sections:
         url: https://map.lab.internal
         icon: map.svg
       - title: Games
-        description: Chess, sudoku, word games, tic-tac-toe, number target and darts
+        description: Chess, checkers, sea battle, word games, sudoku, solitaire and more
         url: https://games.lab.internal
         icon: games.svg
       - title: Recipes
