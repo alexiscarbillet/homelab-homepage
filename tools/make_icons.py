@@ -16,6 +16,8 @@ ICONS = {
     "resolutions": ("#b4441c", f'<circle cx="32" cy="32" r="18" {LINE}/><circle cx="32" cy="32" r="9" {LINE}/><circle cx="32" cy="32" r="3" fill="#fff"/>'),
     "cat": ("#0f766e", '<path d="M15 15l11 8h12l11-8v20a17 15 0 0 1-34 0z" fill="#fff"/><circle cx="25" cy="34" r="3" fill="#0f766e"/>'
                        '<circle cx="39" cy="34" r="3" fill="#0f766e"/><path d="M29 40h6l-3 3.5z" fill="#0f766e"/>'),
+    "gifts": ("#b0263f", f'<rect x="15" y="30" width="34" height="21" rx="2" {LINE}/><rect x="12" y="21" width="40" height="9" rx="2" {LINE}/>'
+                         f'<path {LINE} d="M32 21v30 M32 21c-3-8-12-10-12-4.5 0 3.8 6 4.5 12 4.5z M32 21c3-8 12-10 12-4.5 0 3.8-6 4.5-12 4.5z"/>'),
     "workout": ("#e4572e", '<rect x="17" y="20" width="7" height="24" rx="2" fill="#fff"/><rect x="40" y="20" width="7" height="24" rx="2" fill="#fff"/>'
                            '<rect x="11" y="26" width="5" height="12" rx="1.5" fill="#fff"/><rect x="48" y="26" width="5" height="12" rx="1.5" fill="#fff"/>'
                            f'<path {LINE} d="M24 32h16"/>'),

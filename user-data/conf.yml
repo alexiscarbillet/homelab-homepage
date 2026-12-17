@@ -44,6 +44,10 @@ sections:
         description: Something on TV for the cat while we are away
         url: https://cat.lab.internal
         icon: cat.svg
+      - title: Gifts
+        description: Gift ideas, each list hidden from the other
+        url: https://gifts.lab.internal
+        icon: gifts.svg
       - title: Workout
         description: Strength and running log
         url: https://workout.lab.internal
