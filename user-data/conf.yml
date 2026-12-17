@@ -28,42 +28,58 @@ sections:
   - name: Household apps
     icon: section-apps.svg
     items:
-      - title: Notes
-        description: Shared sticky notes
-        url: https://notes.lab.internal
-        icon: notes.svg
-      - title: Journal
-        description: Monthly and yearly entries
-        url: https://journal.lab.internal
-        icon: journal.svg
-      - title: Resolutions
-        description: Our resolutions for the year, and how far we are
-        url: https://resolutions.lab.internal
-        icon: resolutions.svg
-      - title: Cat company
-        description: Something on TV for the cat while we are away
-        url: https://cat.lab.internal
-        icon: cat.svg
-      - title: Gifts
-        description: Gift ideas, each list hidden from the other
-        url: https://gifts.lab.internal
-        icon: gifts.svg
-      - title: Workout
-        description: Strength and running log
-        url: https://workout.lab.internal
-        icon: workout.svg
       - title: Bucket List
         description: Shared goals and experiences
         url: https://bucketlist.lab.internal
         icon: bucketlist.svg
-      - title: One Chicago
-        description: Crossover watch order and progress
-        url: https://one-chicago.lab.internal
-        icon: one-chicago.svg
+      - title: Career
+        description: Education and career roadmap
+        url: https://career.lab.internal
+        icon: career.svg
+      - title: Cat company
+        description: Something on TV for the cat while we are away
+        url: https://cat.lab.internal
+        icon: cat.svg
+      - title: Games
+        description: Chess, checkers, sea battle, word games, sudoku, solitaire and more
+        url: https://games.lab.internal
+        icon: games.svg
+      - title: Gifts
+        description: Gift ideas, each list hidden from the other
+        url: https://gifts.lab.internal
+        icon: gifts.svg
+      - title: Inventory
+        description: Household goods, photos and receipts
+        url: https://inventory.lab.internal
+        icon: inventory.svg
+      - title: Journal
+        description: Monthly and yearly entries
+        url: https://journal.lab.internal
+        icon: journal.svg
+      - title: Library
+        description: eBooks and console games
+        url: https://library.lab.internal
+        icon: library.svg
       - title: Movies
         description: What to watch, what we have seen, and ratings
         url: https://movies.lab.internal
         icon: movies.svg
+      - title: Notes
+        description: Shared sticky notes
+        url: https://notes.lab.internal
+        icon: notes.svg
+      - title: One Chicago
+        description: Crossover watch order and progress
+        url: https://one-chicago.lab.internal
+        icon: one-chicago.svg
+      - title: Recipes
+        description: Recipes and drinks, suggestions and the dish of the day
+        url: https://recipes.lab.internal
+        icon: recipes.svg
+      - title: Resolutions
+        description: Our resolutions for the year, and how far we are
+        url: https://resolutions.lab.internal
+        icon: resolutions.svg
       - title: Series
         description: Where we are in each series, and new episodes
         url: https://series.lab.internal
@@ -72,26 +88,10 @@ sections:
         description: Countries and regions we have visited
         url: https://map.lab.internal
         icon: map.svg
-      - title: Games
-        description: Chess, checkers, sea battle, word games, sudoku, solitaire and more
-        url: https://games.lab.internal
-        icon: games.svg
-      - title: Recipes
-        description: Recipes and drinks, suggestions and the dish of the day
-        url: https://recipes.lab.internal
-        icon: recipes.svg
-      - title: Inventory
-        description: Household goods, photos and receipts
-        url: https://inventory.lab.internal
-        icon: inventory.svg
-      - title: Library
-        description: eBooks and console games
-        url: https://library.lab.internal
-        icon: library.svg
-      - title: Career
-        description: Education and career roadmap
-        url: https://career.lab.internal
-        icon: career.svg
+      - title: Workout
+        description: Strength and running log
+        url: https://workout.lab.internal
+        icon: workout.svg
       - title: Writing
         description: The book, updated from Git
         url: https://writing.lab.internal
@@ -100,6 +100,10 @@ sections:
   - name: Cluster
     icon: section-cluster.svg
     items:
+      - title: Alerts
+        description: Alertmanager, firing alerts and silences
+        url: https://alerts.lab.internal
+        icon: alerts.svg
       - title: Argo CD
         description: GitOps sync status of every app
         url: https://argocd.lab.internal
@@ -108,27 +112,23 @@ sections:
         description: Dashboards (metrics, logs and traces)
         url: https://grafana.lab.internal
         icon: grafana.svg
-      - title: Alerts
-        description: Alertmanager, firing alerts and silences
-        url: https://alerts.lab.internal
-        icon: alerts.svg
-      - title: VictoriaMetrics
-        description: Metrics query UI (vmui)
-        url: https://vm.lab.internal/vmui/
-        icon: victoriametrics.svg
       - title: Logs
         description: VictoriaLogs query UI
         url: https://logs.lab.internal/select/vmui/
         icon: logs.svg
-      - title: Traces
-        description: Requests step by step (VictoriaTraces in Grafana)
-        url: https://grafana.lab.internal/d/homelab-traces
-        icon: traces.svg
-      - title: Workflows
-        description: Argo Workflows, self-healing and backups
-        url: https://workflows.lab.internal
-        icon: workflows.svg
       - title: Notifications
         description: ntfy, alerts for the phone
         url: https://ntfy.lab.internal
         icon: ntfy.svg
+      - title: Traces
+        description: Requests step by step (VictoriaTraces in Grafana)
+        url: https://grafana.lab.internal/d/homelab-traces
+        icon: traces.svg
+      - title: VictoriaMetrics
+        description: Metrics query UI (vmui)
+        url: https://vm.lab.internal/vmui/
+        icon: victoriametrics.svg
+      - title: Workflows
+        description: Argo Workflows, self-healing and backups
+        url: https://workflows.lab.internal
+        icon: workflows.svg
