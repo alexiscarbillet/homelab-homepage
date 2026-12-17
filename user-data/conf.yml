@@ -77,7 +77,7 @@ sections:
         url: https://games.lab.internal
         icon: games.svg
       - title: Recipes
-        description: Family recipe collection
+        description: Recipes and drinks, suggestions and the dish of the day
         url: https://recipes.lab.internal
         icon: recipes.svg
       - title: Inventory
