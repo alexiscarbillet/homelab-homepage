@@ -97,6 +97,8 @@ sections:
         url: https://writing.lab.internal
         icon: writing.svg
 
+  # Hidden from member certificates (services/endpoints/homelab-member-config.js); the tools
+  # behind these links refuse members themselves.
   - name: Cluster
     icon: section-cluster.svg
     items:
@@ -108,6 +110,10 @@ sections:
         description: GitOps sync status of every app
         url: https://argocd.lab.internal
         icon: argocd.svg
+      - title: Events
+        description: Kubernetes events (kent exporter), received, sent and dropped
+        url: https://grafana.lab.internal/d/homelab-kent-exporter
+        icon: events.svg
       - title: Grafana
         description: Dashboards (metrics, logs and traces)
         url: https://grafana.lab.internal
@@ -116,18 +122,14 @@ sections:
         description: VictoriaLogs query UI
         url: https://logs.lab.internal/select/vmui/
         icon: logs.svg
-      - title: Notifications
-        description: ntfy, alerts for the phone
-        url: https://ntfy.lab.internal
-        icon: ntfy.svg
+      - title: Metrics
+        description: VictoriaMetrics query UI (vmui)
+        url: https://vm.lab.internal/vmui/
+        icon: victoriametrics.svg
       - title: Traces
         description: Requests step by step (VictoriaTraces in Grafana)
         url: https://grafana.lab.internal/d/homelab-traces
         icon: traces.svg
-      - title: VictoriaMetrics
-        description: Metrics query UI (vmui)
-        url: https://vm.lab.internal/vmui/
-        icon: victoriametrics.svg
       - title: Workflows
         description: Argo Workflows, self-healing and backups
         url: https://workflows.lab.internal
