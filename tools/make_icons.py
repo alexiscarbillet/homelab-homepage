@@ -32,7 +32,6 @@ ICONS = {
     "recipes": ("#ef6c00", f'<path {LINE} d="M22 14v11a5 5 0 0 0 10 0V14 M27 14v36 M43 14c-6 4-6 15 0 19v17"/>'),
     "inventory": ("#8d6e63", f'<path {LINE} d="M14 33h17v16H14z M33 33h17v16H33z M23.5 15h17v16h-17z"/>'),
     "library": ("#00897b", f'<path {LINE} d="M32 20c-5-4-12-5-18-4v28c6-1 13 0 18 4 5-4 12-5 18-4V16c-6-1-13 0-18 4z M32 20v28"/>'),
-    "career": ("#5e35b1", f'<circle cx="18" cy="46" r="3" {LINE}/><path {LINE} d="M22 45c8-2 6-11 13-12 6-1 7-5 8-9 M43 14v16 M43 14h9l-3 4 3 4h-9"/>'),
     "writing": ("#3949ab", f'<path {LINE} d="M16 48l3-11 22-22 8 8-22 22z M36 20l8 8 M32 49h16"/>'),
     # Cluster
     "ntfy": ("#338574", f'<path {LINE} d="M18 16h28a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H28l-10 7v-7a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z M23 25l6 5-6 5 M33 36h8"/>'),

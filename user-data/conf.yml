@@ -32,10 +32,6 @@ sections:
         description: Shared goals and experiences
         url: https://bucketlist.lab.internal
         icon: bucketlist.svg
-      - title: Career
-        description: Education and career roadmap
-        url: https://career.lab.internal
-        icon: career.svg
       - title: Cat company
         description: Something on TV for the cat while we are away
         url: https://cat.lab.internal
