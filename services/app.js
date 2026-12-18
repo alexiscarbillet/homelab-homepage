@@ -28,6 +28,7 @@ const statusCheck = require('./endpoints/status-check'); // Used by the status c
 const pingCheck = require('./endpoints/ping-check'); // Used by the ping check feature, uses GET
 const saveConfig = require('./endpoints/save-config'); // Saves users new conf.yml to file-system
 const serveConfig = require('./endpoints/serve-config'); // Serves conf.yml and other YAML, behind auth
+const homelabMemberConfig = require('./endpoints/homelab-member-config'); // Homelab: conf.yml without the sections members do not use
 const systemInfo = require('./endpoints/system-info'); // Basic system info, for resource widget
 const sslServer = require('./utils/ssl-server'); // TLS-enabled web server
 const corsProxy = require('./endpoints/cors-proxy'); // Enables API requests to CORS-blocked services
@@ -360,6 +361,8 @@ const app = express()
       safeEnd(res, errBody(e), 500);
     }
   })
+  // Homelab: a member certificate gets conf.yml without the Cluster section
+  .use(homelabMemberConfig())
   // Serves .yml/.yaml files in USER_DATA_DIR, with optional protection
   .use(serveConfig({ bootstrapAuth, authIsConfigured, guestAccessOn }))
   // Serves up static files
