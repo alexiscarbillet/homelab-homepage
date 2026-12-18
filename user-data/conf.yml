@@ -60,6 +60,12 @@ sections:
         description: eBooks and console games
         url: https://library.lab.internal
         icon: library.svg
+      # Hidden from member certificates (MEMBER_HIDDEN_ITEMS, homelab-member-config.js): the
+      # admin's personal journal, which refuses members itself.
+      - title: Lockpicking
+        description: Locks opened, training, tools and the belt roadmap
+        url: https://lockpicking.lab.internal
+        icon: lockpicking.svg
       - title: Movies
         description: What to watch, what we have seen, and ratings
         url: https://movies.lab.internal

@@ -3,9 +3,11 @@
  * not use. Traefik's passTLSClientCert middleware (gitops apps/home, ingress.certIdentity) sends
  * the verified client certificate's OU and CN, URL-encoded and replacing any value the client
  * sent: Subject%3D%22OU%3Dmember%2CCN%3Dbob%22. A member certificate gets conf.yml without the
- * sections named in MEMBER_HIDDEN_SECTIONS (comma-separated, default "Cluster"); everyone else
- * gets the file as it is. Hiding a link is only cosmetic: the cluster UIs refuse members
- * themselves (their nginx proxies in homelab-gitops).
+ * sections named in MEMBER_HIDDEN_SECTIONS (comma-separated, default "Cluster") and without the
+ * items (tiles) titled in MEMBER_HIDDEN_ITEMS (comma-separated, default "Lockpicking", the admin's
+ * personal journal); everyone else gets the file as it is. Hiding a link is only cosmetic: the
+ * cluster UIs and the lockpicking app refuse members themselves (nginx proxies in
+ * homelab-gitops, the app's own certificate check).
  */
 const fs = require('fs');
 const path = require('path');
@@ -25,8 +27,9 @@ const isRootConfig = (req) => {
 
 module.exports = () => {
   const file = path.resolve(rootDir, process.env.USER_DATA_DIR || 'user-data', 'conf.yml');
-  const hidden = new Set((process.env.MEMBER_HIDDEN_SECTIONS ?? 'Cluster')
-    .split(',').map((name) => name.trim()).filter(Boolean));
+  const names = (value) => new Set(value.split(',').map((name) => name.trim()).filter(Boolean));
+  const hidden = names(process.env.MEMBER_HIDDEN_SECTIONS ?? 'Cluster');
+  const hiddenItems = names(process.env.MEMBER_HIDDEN_ITEMS ?? 'Lockpicking');
   return (req, res, next) => {
     if (!isRootConfig(req)) return next();
     // The answer depends on the certificate: never reuse one person's copy for another.
@@ -34,7 +37,11 @@ module.exports = () => {
     if (!MEMBER.test(req.get('X-Forwarded-Tls-Client-Cert-Info') || '')) return next();
     try {
       const config = yaml.load(fs.readFileSync(file, 'utf8'));
-      config.sections = (config.sections || []).filter((section) => !hidden.has(section.name));
+      config.sections = (config.sections || [])
+        .filter((section) => !hidden.has(section.name))
+        .map((section) => (Array.isArray(section.items)
+          ? { ...section, items: section.items.filter((item) => !hiddenItems.has(item.title)) }
+          : section));
       return res.type('text/yaml').send(yaml.dump(config, { lineWidth: -1 }));
     } catch {
       // Fail closed: no configuration rather than the full one.
