@@ -90,6 +90,10 @@ sections:
         description: Countries and regions we have visited
         url: https://map.lab.internal
         icon: map.svg
+      - title: Travel planner
+        description: Our trips - places, days, stays and tickets
+        url: https://travel.lab.internal
+        icon: travel.svg
       - title: Workout
         description: Strength and running log
         url: https://workout.lab.internal

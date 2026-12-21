@@ -26,6 +26,7 @@ ICONS = {
     "movies": ("#b7791f", f'<path {LINE} d="M14 28h36v20H14z M14 28l3-11 35 5-2 6 M25 18l-4 10 M36 20l-4 8 M47 21l-4 7"/>'),
     "series": ("#12806a", f'<path {LINE} d="M14 22h30v20H14z M24 48h10 M50 18v24 M20 14h30"/><path d="M26 27v10l8-5z" fill="#fff"/>'),
     "podcasts": ("#7b2fa0", f'<rect x="25" y="12" width="14" height="24" rx="7" fill="#fff"/><path {LINE} d="M18 30a14 14 0 0 0 28 0 M32 44v8 M24 52h16"/>'),
+    "travel": ("#0f6f8c", f'<path {LINE} d="M32 50s-14-12.5-14-23a14 14 0 0 1 28 0c0 10.5-14 23-14 23z"/><circle cx="32" cy="27" r="5" fill="#fff"/>'),
     "map": ("#1e88e5", f'<circle cx="32" cy="32" r="16" {LINE}/><path {LINE} d="M32 16c-8 8-8 24 0 32 M32 16c8 8 8 24 0 32 M16 32h32 M19 24h26 M19 40h26"/>'),
     "games": ("#d81b60", f'<rect x="16" y="16" width="32" height="32" rx="6" {LINE}/>'
               '<circle cx="24" cy="24" r="3" fill="#fff"/><circle cx="32" cy="32" r="3" fill="#fff"/><circle cx="40" cy="40" r="3" fill="#fff"/>'
