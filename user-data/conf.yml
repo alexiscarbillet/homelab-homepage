@@ -45,17 +45,13 @@ sections:
         url: https://gifts.lab.internal
         icon: gifts.svg
       - title: Inventory
-        description: Household goods, photos and receipts
+        description: Everything we own, physical or virtual — goods, games, ebooks, receipts
         url: https://inventory.lab.internal
         icon: inventory.svg
       - title: Journal
         description: Monthly and yearly entries
         url: https://journal.lab.internal
         icon: journal.svg
-      - title: Library
-        description: eBooks and console games
-        url: https://library.lab.internal
-        icon: library.svg
       # Hidden from member certificates (MEMBER_HIDDEN_ITEMS, homelab-member-config.js): the
       # admin's personal journal, which refuses members itself.
       - title: Lockpicking
@@ -86,6 +82,10 @@ sections:
         description: Where we are in each series, and new episodes
         url: https://series.lab.internal
         icon: series.svg
+      - title: Podcasts
+        description: What we listen to, new episodes and suggestions
+        url: https://podcasts.lab.internal
+        icon: podcasts.svg
       - title: Travel Atlas
         description: Countries and regions we have visited
         url: https://map.lab.internal
