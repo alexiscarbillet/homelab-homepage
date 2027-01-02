@@ -59,7 +59,7 @@ sections:
         url: https://lockpicking.lab.internal
         icon: lockpicking.svg
       - title: Media
-        description: Movies, series, podcasts and books, with our ratings and suggestions
+        description: Movies, series, podcasts, books and video games, with our ratings and suggestions
         url: https://media.lab.internal
         icon: media.svg
       - title: Notes
