@@ -58,10 +58,10 @@ sections:
         description: Locks opened, training, tools and the belt roadmap
         url: https://lockpicking.lab.internal
         icon: lockpicking.svg
-      - title: Movies
-        description: What to watch, what we have seen, and ratings
-        url: https://movies.lab.internal
-        icon: movies.svg
+      - title: Media
+        description: Movies, series, podcasts and books, with our ratings and suggestions
+        url: https://media.lab.internal
+        icon: media.svg
       - title: Notes
         description: Shared sticky notes
         url: https://notes.lab.internal
@@ -78,14 +78,6 @@ sections:
         description: Our resolutions for the year, and how far we are
         url: https://resolutions.lab.internal
         icon: resolutions.svg
-      - title: Series
-        description: Where we are in each series, and new episodes
-        url: https://series.lab.internal
-        icon: series.svg
-      - title: Podcasts
-        description: What we listen to, new episodes and suggestions
-        url: https://podcasts.lab.internal
-        icon: podcasts.svg
       - title: Travel Atlas
         description: Countries and regions we have visited
         url: https://map.lab.internal
